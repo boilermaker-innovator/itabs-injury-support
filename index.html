@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your WorkCover Claim – Jon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066CC;
+            --primary-dark: #004C99;
+            --accent: #00A86B;
+            --accent-light: rgba(0, 168, 107, 0.1);
+            --bg-light: #F5F7FA;
+            --text-dark: #1A1A2E;
+            --text-mid: #4A4A5A;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --warning: #F59E0B;
+            --warning-light: rgba(245, 158, 11, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 15px;
+            padding-bottom: 100px;
+        }
+
+        /* Personal Header */
+        .personal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            padding: 25px 20px;
+            color: var(--white);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .greeting {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .greeting-sub {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Feeling Check-in */
+        .feeling-checkin {
+            background: var(--accent-light);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .feeling-checkin p {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .feeling-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .feeling-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .feeling-btn:hover, .feeling-btn.selected {
+            border-color: var(--accent);
+        }
+
+        .feeling-btn .emoji {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .feeling-btn .label {
+            font-size: 0.7rem;
+            color: var(--text-mid);
+            font-weight: 500;
+        }
+
+        /* Treatment Banner */
+        .treatment-banner {
+            background: linear-gradient(135deg, var(--accent) 0%, #00875A 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .treatment-banner h3 {
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .treatment-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .treatment-item {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* iTabs Buttons Row */
+        .itabs-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .itab-btn {
+            flex: 1;
+            min-width: calc(50% - 5px);
+            background: var(--white);
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .itab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .itab-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .itab-btn.accent .itab-icon {
+            background: var(--accent-light);
+        }
+
+        .itab-btn.primary .itab-icon {
+            background: rgba(0, 102, 204, 0.1);
+        }
+
+        .itab-btn.warning .itab-icon {
+            background: var(--warning-light);
+        }
+
+        .itab-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: left;
+        }
+
+        .itab-sublabel {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .itab-info {
+            margin-left: auto;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Consultant Card */
+        .consultant-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .consultant-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .consultant-info {
+            flex: 1;
+        }
+
+        .consultant-info h3 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .consultant-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .consultant-contact {
+            display: flex;
+            gap: 8px;
+        }
+
+        .contact-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .contact-btn.call {
+            background: var(--accent);
+        }
+
+        .contact-btn.email {
+            background: var(--primary);
+        }
+
+        /* Next Steps Card */
+        .next-steps {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .next-steps h2 {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .next-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .next-date {
+            background: var(--warning-light);
+            color: var(--warning);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            white-space: nowrap;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .next-date.soon {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .next-date.done {
+            background: rgba(0,0,0,0.05);
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .next-content {
+            flex: 1;
+        }
+
+        .next-content h3 {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .next-content p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Popup Overlay */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: var(--white);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .popup-header h2 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .popup-close {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-mid);
+        }
+
+        .popup-body {
+            padding: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* Restriction Item */
+        .restriction-item {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .restriction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .restriction-icon {
+            font-size: 1.3rem;
+        }
+
+        .restriction-text {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Document Item */
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .doc-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .doc-icon {
+            font-size: 1.3rem;
+        }
+
+        .doc-info {
+            flex: 1;
+        }
+
+        .doc-info h4 {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .doc-info p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: var(--white);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            color: var(--text-mid);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Rights List */
+        .rights-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .rights-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .rights-check {
+            color: var(--accent);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .rights-text {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .rights-text strong {
+            color: var(--text-dark);
+        }
+
+        /* Process Timeline */
+        .process-timeline {
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+
+        .process-step {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: -21px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--white);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .process-step.done::before {
+            background: var(--accent);
+        }
+
+        .process-step.current::before {
+            background: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .process-step.future::before {
+            border-color: var(--border);
+        }
+
+        .process-step h4 {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .process-step.done h4 {
+            color: var(--text-light);
+        }
+
+        .process-step p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .process-step .step-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .process-step.done .step-tag {
+            color: var(--accent);
+        }
+
+        .process-step.current .step-tag {
+            color: var(--warning);
+        }
+
+        .process-step.future .step-tag {
+            color: var(--text-light);
+        }
+
+        /* Dr AI Button */
+        .dr-ai-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00875A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 168, 107, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 100;
+        }
+
+        .dr-ai-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .dr-ai-btn span {
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .dr-ai-btn .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--warning);
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* Dr AI Chat Panel */
+        .dr-ai-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            background: var(--white);
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+        }
+
+        .dr-ai-panel.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--accent) 0%, #00875A 100%);
+            padding: 20px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .chat-header-info h2 {
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .message.ai {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message .message-name {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            opacity: 0.7;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 15px;
+        }
+
+        .quick-reply {
+            background: var(--accent-light);
+            color: var(--accent);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-reply:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .chat-input {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-input button {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Personal Header -->
+        <div class="personal-header">
+            <div class="greeting">Hi Jon 👋</div>
+            <div class="greeting-sub">MRI results confirmed – here's your updated claim</div>
+        </div>
+
+        <!-- Treatment Banner -->
+        <div class="treatment-banner">
+            <h3>📋 Current Treatment Plan</h3>
+            <div class="treatment-items">
+                <span class="treatment-item">💊 Celecoxib</span>
+                <span class="treatment-item">💊 Panadol Osteo</span>
+                <span class="treatment-item">💉 Cortisone (scheduled)</span>
+                <span class="treatment-item">🏋️ Physio (coming)</span>
+            </div>
+        </div>
+
+        <!-- Feeling Check-in -->
+        <div class="feeling-checkin">
+            <p>How's your shoulder feeling today?</p>
+            <div class="feeling-options">
+                <button class="feeling-btn">
+                    <div class="emoji">😣</div>
+                    <div class="label">Worse</div>
+                </button>
+                <button class="feeling-btn">
+                    <div class="emoji">😐</div>
+                    <div class="label">Same</div>
+                </button>
+                <button class="feeling-btn">
+                    <div class="emoji">🙂</div>
+                    <div class="label">Better</div>
+                </button>
+                <button class="feeling-btn">
+                    <div class="emoji">😀</div>
+                    <div class="label">Much better</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- iTabs Buttons -->
+        <div class="itabs-row">
+            <button class="itab-btn primary" data-popup="claim">
+                <div class="itab-icon">📋</div>
+                <div>
+                    <div class="itab-label">My Claim</div>
+                    <div class="itab-sublabel">Status & details</div>
+                </div>
+                <div class="itab-info">i</div>
+            </button>
+            <button class="itab-btn warning" data-popup="restrictions">
+                <div class="itab-icon">⚠️</div>
+                <div>
+                    <div class="itab-label">My Restrictions</div>
+                    <div class="itab-sublabel">Until 5 Feb</div>
+                </div>
+                <div class="itab-info">i</div>
+            </button>
+        </div>
+
+        <div class="itabs-row">
+            <button class="itab-btn accent" data-popup="documents">
+                <div class="itab-icon">📄</div>
+                <div>
+                    <div class="itab-label">My Documents</div>
+                    <div class="itab-sublabel">8 files</div>
+                </div>
+                <div class="itab-info">i</div>
+            </button>
+            <button class="itab-btn" data-popup="rights">
+                <div class="itab-icon">✅</div>
+                <div>
+                    <div class="itab-label">My Rights</div>
+                    <div class="itab-sublabel">What I'm entitled to</div>
+                </div>
+                <div class="itab-info">i</div>
+            </button>
+        </div>
+
+        <div class="itabs-row">
+            <button class="itab-btn" data-popup="process" style="min-width: 100%;">
+                <div class="itab-icon">📍</div>
+                <div>
+                    <div class="itab-label">Where Am I In The Process?</div>
+                    <div class="itab-sublabel">Your claim timeline</div>
+                </div>
+                <div class="itab-info">i</div>
+            </button>
+        </div>
+
+        <!-- Consultant Card -->
+        <div class="consultant-card">
+            <div class="consultant-avatar">VM</div>
+            <div class="consultant-info">
+                <h3>Vanessa Moore</h3>
+                <p>Your Safety Consultant</p>
+            </div>
+            <div class="consultant-contact">
+                <a href="tel:0401382083" class="contact-btn call">📞</a>
+                <a href="mailto:vanessa.moore@mooremcphee.com.au" class="contact-btn email">✉️</a>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <h2>📋 What's Next</h2>
+            <div class="next-item">
+                <span class="next-date soon">29 JAN</span>
+                <div class="next-content">
+                    <h3>Follow-up Appointment</h3>
+                    <p>1:10 PM – Sonic HealthPlus Naval Base</p>
+                </div>
+            </div>
+            <div class="next-item">
+                <span class="next-date">5 FEB</span>
+                <div class="next-content">
+                    <h3>Certificate Review</h3>
+                    <p>Work capacity reassessment with Dr Duvall</p>
+                </div>
+            </div>
+            <div class="next-item">
+                <span class="next-date">TBC</span>
+                <div class="next-content">
+                    <h3>Cortisone Injection</h3>
+                    <p>Ultrasound guided – SKG Radiology referral sent</p>
+                </div>
+            </div>
+            <div class="next-item">
+                <span class="next-date soon">MON</span>
+                <div class="next-content">
+                    <h3>Drill Press Arrives</h3>
+                    <p>Equipment fix at Mayfield Industries</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: My Claim -->
+    <div class="popup-overlay" id="popup-claim">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>📋 My Claim</h2>
+                <button class="popup-close">✕</button>
+            </div>
+            <div class="popup-body">
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value"><span class="status-badge">Claim Lodged</span></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Injury</span>
+                    <span class="detail-value">Right Shoulder</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Diagnosis</span>
+                    <span class="detail-value">Shoulder Strain & Bursitis</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">MRI Findings</span>
+                    <span class="detail-value">Mild tendinopathy, bursal thickening</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date of Injury</span>
+                    <span class="detail-value">15 Jan 2026</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Employer</span>
+                    <span class="detail-value">Red Appointments</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Host Site</span>
+                    <span class="detail-value">Mayfield Industries</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Work Location</span>
+                    <span class="detail-value">45 Armstrong Rd, Hope Valley</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">State</span>
+                    <span class="detail-value">WA – WorkCover WA</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Work Capacity</span>
+                    <span class="detail-value">Modified Duties (until 5 Feb)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Doctor</span>
+                    <span class="detail-value">Dr Stephanie Duvall</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: My Restrictions -->
+    <div class="popup-overlay" id="popup-restrictions">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>⚠️ My Restrictions</h2>
+                <button class="popup-close">✕</button>
+            </div>
+            <div class="popup-body">
+                <p style="font-size: 0.85rem; color: var(--text-mid); margin-bottom: 15px;">As per Progress Certificate of Capacity dated 22 Jan 2026:</p>
+                
+                <div class="restriction-item">
+                    <span class="restriction-icon">🚫</span>
+                    <span class="restriction-text"><strong>No overhead work</strong></span>
+                </div>
+                <div class="restriction-item">
+                    <span class="restriction-icon">⚖️</span>
+                    <span class="restriction-text"><strong>Lift max 10kg</strong> bilaterally</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="restriction-icon">🚫</span>
+                    <span class="restriction-text"><strong>No repetitive arm lifting/reaching</strong> with right hand</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="restriction-icon">🚫</span>
+                    <span class="restriction-text"><strong>No weight bearing</strong> through arm on all fours</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="restriction-icon">✅</span>
+                    <span class="restriction-text"><strong>Lower limbs</strong> – no limitations</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="restriction-icon">📅</span>
+                    <span class="restriction-text"><strong>Valid until:</strong> 5 Feb 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: My Documents -->
+    <div class="popup-overlay" id="popup-documents">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>📄 My Documents</h2>
+                <button class="popup-close">✕</button>
+            </div>
+            <div class="popup-body">
+                <div class="doc-item">
+                    <span class="doc-icon">📋</span>
+                    <div class="doc-info">
+                        <h4>First Certificate of Capacity</h4>
+                        <p>Form 3 – 20 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">📋</span>
+                    <div class="doc-info">
+                        <h4>Progress Certificate of Capacity</h4>
+                        <p>Form 4A – 22 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">🏥</span>
+                    <div class="doc-info">
+                        <h4>MRI Report</h4>
+                        <p>Perth Radiological Clinic – 21 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">📝</span>
+                    <div class="doc-info">
+                        <h4>Workers Compensation Claim Form</h4>
+                        <p>Signed 22 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">💊</span>
+                    <div class="doc-info">
+                        <h4>Prescription – Celecoxib</h4>
+                        <p>Dr Stephanie Duvall – 22 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">💉</span>
+                    <div class="doc-info">
+                        <h4>Cortisone Injection Referral</h4>
+                        <p>SKG Radiology – 22 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">📄</span>
+                    <div class="doc-info">
+                        <h4>Perth Radiological Clinic Form</h4>
+                        <p>Workers Comp – 20 Jan 2026</p>
+                    </div>
+                </div>
+                <div class="doc-item">
+                    <span class="doc-icon">📄</span>
+                    <div class="doc-info">
+                        <h4>Claim Form Information Sheets</h4>
+                        <p>WorkCover WA</p>
+                    </div>
+                </div>
+                <button class="upload-btn">+ Upload New Document</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: My Rights -->
+    <div class="popup-overlay" id="popup-rights">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>✅ My Rights</h2>
+                <button class="popup-close">✕</button>
+            </div>
+            <div class="popup-body">
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Income compensation</strong> – for lost earnings when unfit for work</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Medical expenses</strong> – GP, specialists, physio, scans, medication covered</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Rehabilitation expenses</strong> – workplace rehab provider costs</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Choose your own doctor</strong> and rehabilitation provider</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Privacy</strong> – employer/insurer can't be present during treatment</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Job protection</strong> – position held for 12 months if practicable</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Dispute decisions</strong> – can challenge insurer decisions</span>
+                </div>
+                <div class="rights-item">
+                    <span class="rights-check">✓</span>
+                    <span class="rights-text"><strong>Travel expenses</strong> – in certain situations</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 15px;">WorkCover WA Advice Line: <strong>1300 794 744</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup: Process Timeline -->
+    <div class="popup-overlay" id="popup-process">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>📍 Where Am I?</h2>
+                <button class="popup-close">✕</button>
+            </div>
+            <div class="popup-body">
+                <div class="process-timeline">
+                    <div class="process-step done">
+                        <span class="step-tag">✓ 15 JAN</span>
+                        <h4>Injury Occurred</h4>
+                        <p>Drill grab incident at Hope Valley yard</p>
+                    </div>
+                    <div class="process-step done">
+                        <span class="step-tag">✓ 16 JAN</span>
+                        <h4>Reported to Supervisor</h4>
+                        <p>Told Ben at pre-start, requested drill press</p>
+                    </div>
+                    <div class="process-step done">
+                        <span class="step-tag">✓ 20 JAN</span>
+                        <h4>First Medical Assessment</h4>
+                        <p>Dr Morar, Certificate of Capacity issued, MRI done</p>
+                    </div>
+                    <div class="process-step done">
+                        <span class="step-tag">✓ 21 JAN</span>
+                        <h4>MRI Results</h4>
+                        <p>Tendinopathy and bursal thickening confirmed</p>
+                    </div>
+                    <div class="process-step done">
+                        <span class="step-tag">✓ 22 JAN</span>
+                        <h4>Claim Lodged</h4>
+                        <p>Dr Duvall, claim form signed, treatment plan started</p>
+                    </div>
+                    <div class="process-step current">
+                        <span class="step-tag">⬤ NOW</span>
+                        <h4>Treatment & Modified Duties</h4>
+                        <p>Medications, awaiting cortisone injection</p>
+                    </div>
+                    <div class="process-step future">
+                        <span class="step-tag">29 JAN</span>
+                        <h4>Follow-up Appointment</h4>
+                        <p>Sonic HealthPlus Naval Base</p>
+                    </div>
+                    <div class="process-step future">
+                        <span class="step-tag">5 FEB</span>
+                        <h4>Certificate Review</h4>
+                        <p>Work capacity reassessment</p>
+                    </div>
+                    <div class="process-step future">
+                        <span class="step-tag">TBC</span>
+                        <h4>Cortisone Injection</h4>
+                        <p>Ultrasound guided at SKG Radiology</p>
+                    </div>
+                    <div class="process-step future">
+                        <span class="step-tag">GOAL</span>
+                        <h4>Return to Full Duties</h4>
+                        <p>When cleared by doctor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dr AI Button -->
+    <button class="dr-ai-btn" id="drAiBtn">
+        <span>🤖</span>
+        <span class="notification-dot">1</span>
+    </button>
+
+    <!-- Dr AI Chat Panel -->
+    <div class="dr-ai-panel" id="drAiPanel">
+        <div class="chat-header">
+            <button class="chat-close" id="chatClose">✕</button>
+            <div class="chat-header-info">
+                <h2>Dr AI</h2>
+                <p>Your WorkCover Assistant</p>
+            </div>
+        </div>
+        <div class="chat-messages">
+            <div class="message ai">
+                <div class="message-name">Dr AI</div>
+                Good news Jon 👍<br><br>
+                Your MRI confirmed it's tendinopathy and bursitis – not a full tear. That means treatment should help without surgery.<br><br>
+                Your cortisone injection referral has been sent to SKG Radiology. That should help reduce the inflammation.<br><br>
+                Next appointment is Thursday 29 Jan at 1:10 PM. Don't forget to bring your licence or passport.
+            </div>
+        </div>
+        <div class="quick-replies">
+            <button class="quick-reply">What is tendinopathy?</button>
+            <button class="quick-reply">How does cortisone help?</button>
+            <button class="quick-reply">When can I work normally?</button>
+            <button class="quick-reply">What are my restrictions?</button>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Ask me anything about your claim...">
+            <button>➤</button>
+        </div>
+    </div>
+
+    <script>
+        // Popup functionality
+        const itabBtns = document.querySelectorAll('.itab-btn');
+        const popupOverlays = document.querySelectorAll('.popup-overlay');
+        const popupCloses = document.querySelectorAll('.popup-close');
+
+        itabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const popupId = 'popup-' + btn.getAttribute('data-popup');
+                document.getElementById(popupId).classList.add('active');
+            });
+        });
+
+        popupCloses.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.closest('.popup-overlay').classList.remove('active');
+            });
+        });
+
+        popupOverlays.forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Dr AI panel toggle
+        const drAiBtn = document.getElementById('drAiBtn');
+        const drAiPanel = document.getElementById('drAiPanel');
+        const chatClose = document.getElementById('chatClose');
+
+        drAiBtn.addEventListener('click', () => {
+            drAiPanel.classList.add('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            drAiPanel.classList.remove('active');
+        });
+
+        // Feeling buttons
+        const feelingBtns = document.querySelectorAll('.feeling-btn');
+        feelingBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                feelingBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+        });
+
+        // Quick reply buttons
+        const quickReplies = document.querySelectorAll('.quick-reply');
+        const chatMessages = document.querySelector('.chat-messages');
+
+        quickReplies.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const userMsg = document.createElement('div');
+                userMsg.className = 'message user';
+                userMsg.textContent = btn.textContent;
+                chatMessages.appendChild(userMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                setTimeout(() => {
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = 'message ai';
+                    
+                    let response = '';
+                    if (btn.textContent.includes('tendinopathy')) {
+                        response = '<div class="message-name">Dr AI</div>Tendinopathy means your tendons (the supraspinatus and infraspinatus) have some irritation and minor surface fraying. Think of it like a rope that\'s getting a bit worn on the surface. It\'s not torn through, just irritated and inflamed. Rest, anti-inflammatories, and the cortisone injection should help it settle.';
+                    } else if (btn.textContent.includes('cortisone')) {
+                        response = '<div class="message-name">Dr AI</div>The cortisone injection goes directly into the bursa (the inflamed cushion in your shoulder). It\'s a strong anti-inflammatory that reduces swelling quickly. The ultrasound guidance helps the radiologist put it exactly in the right spot. Most people feel improvement within a few days.';
+                    } else if (btn.textContent.includes('work normally')) {
+                        response = '<div class="message-name">Dr AI</div>That depends on how you respond to treatment. Your next certificate review is 5 Feb – Dr Duvall will assess your progress then. If the cortisone and meds are working well, your restrictions might ease. Full duties will come when you can do overhead work and lift without pain. Could be weeks, could be longer – everyone heals differently.';
+                    } else {
+                        response = '<div class="message-name">Dr AI</div>Your current restrictions (until 5 Feb):<br>• No overhead work<br>• Max 10kg lifting<br>• No repetitive arm lifting/reaching with right hand<br>• No weight bearing on arm<br><br>Lower body work is fine. These protect your shoulder while it heals.';
+                    }
+                    
+                    aiMsg.innerHTML = response;
+                    chatMessages.appendChild(aiMsg);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
